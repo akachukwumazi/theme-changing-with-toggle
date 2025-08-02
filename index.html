@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THEME CHANGING</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+      <script>
+        tailwind.config = {
+        darkMode: 'class'
+        }
+     </script>
+    <script src="https://code.iconify.design/2/2.0.3/iconify.min.js"></script>
+
+    <style>
+        .label {
+            position: relative;
+            width: 50px;
+            height: 25px;
+            background-color: #ccc;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+
+
+           &::after {
+                content: '';
+                position: absolute;
+                top: 2px;
+                left: 2px;
+                width: 21px;
+                height: 21px;
+                background-color: rgb(7, 7, 7);
+                border-radius: 50%;
+                transition: all 0.3s ease;
+            }
+
+        }
+
+        #toggle:checked ~ .label {
+            background-color: #060606;
+        }
+        #toggle:checked ~ .label::after {
+            background-color: #cfd2cf;
+            transform: translateX(25px);
+        }
+        #toggle:checked ~ .moon {
+            visibility: visible;
+        }
+        
+        #toggle:checked ~ .sun {
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .sun {
+            left: 5px;
+            top: 2px;
+            color: #f3f2f0;
+            transition: all 0.3s ease;
+        }
+
+        .moon {
+            right: 5px;
+            top: 2px;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between bg-white dark:bg-[#2c3e50] dark:text-white transition-colors duration-300">
+    <header class="flex w-full h-max py-3 px-4">
+        <div class="flex items-center justify-between w-full">
+            <span class="iconify text-2xl" data-icon="mdi:account-circle" aria-label="User"></span>
+
+            <div class="flex items-center justify-between w-[100px] h-[40px] bg-gray-400 p-2 rounded-full relative">
+                <input type="checkbox" name="" id="toggle" class="order-1 opacity-0 w-0 h-0">
+                <span class="iconify order-2 sun" data-icon="mdi:white-balance-sunny" style="font-size: 20px;"></span>
+                <span class="iconify order-4 moon" data-icon="mdi:moon-waning-crescent" style="font-size: 20px;"></span>
+                <label id="label_toggler" for="toggle" class="relative w-16 order-3 bg-[white] label" ></label>
+            </div>
+        </div>
+    </header>
+    <main class="flex items-center justify-center h-[80vh]">
+        <div class="text-center p-6 bg-white dark:bg-gray-800 rounded-lg shadow-lg" id="content">
+            <h1 class="text-3xl font-bold mb-4">Toggle Theme Example</h1>
+            <p class="text-lg">Click the toggle switch to change the theme.</p>
+        </div>
+    </main>
+    <footer class="w-full text-center py-4 bg-gray-200 dark:bg-gray
+-900 dark:text-[black]">
+        <p class="text-sm">© 2023 Theme Toggle Example</p>
+    </footer>
+
+
+
+    <script src="index.js"></script>
+</body>
+</html>
